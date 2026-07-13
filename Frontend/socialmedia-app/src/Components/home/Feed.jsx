@@ -13,6 +13,7 @@ export default function Feed() {
         try {
             setLoading(true);
             const data = await fetchPosts();
+            console.log(data);
             setPosts(data);
         } catch (error) {
             console.error(error);

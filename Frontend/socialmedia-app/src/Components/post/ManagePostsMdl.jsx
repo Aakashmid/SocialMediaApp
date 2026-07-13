@@ -4,7 +4,7 @@ import Btn1 from '../common/buttons/Btn1'
 import Btn2 from '../common/buttons/Btn2'
 import { ButtonPrimary } from '../common/buttons/ButtonPrimary';
 import ConfirmationModal from '../common/ConfirmationModal';
-import { DeletePost } from '../../services/apiService';
+import { DeletePost} from '../../services/apiService';
 
 export default function ManagePostsMdl({ toggle, toggleFilterMdl, posts, setPosts }) {
     const [filteredPosts, setFilteredPosts] = useState(posts);
@@ -31,7 +31,7 @@ export default function ManagePostsMdl({ toggle, toggleFilterMdl, posts, setPost
         setIsApplyingAction(true);
         switch (selectedOption) {
             case 'delete_posts':
-                await DeletePosts(checkedPosts);
+                await DeletePost(checkedPosts);
                 console.log('delete posts action for:', checkedPosts)
                 setPosts(prevPosts => prevPosts.filter(post => !checkedPosts.includes(post.id)));
                 setCheckedPosts([]);

@@ -58,7 +58,7 @@ const CommentInputForm = ({ post, replyProps = {} }) => {  // here some props ar
             </div>
             <form onSubmit={handleSubmit} className="text-input-form bg-gray-200 input-form flex-grow flex items-center rounded-lg overflow-hidden">
                 <input type="text" className={`${isReply ? 'bg-gray-200 w-full px-2 text-sm font-normal py-[3px] outline-none' : 'bg-gray-200 w-full p-2 outline-none'}`} onChange={handleInputTextChange} value={inputText} />
-                <button type='submit' className='sent-btn p-1 '><span className=""><Send fontSize={`${isReply ? 'small' : 'medium'}`} className={`${inputText !== "" ? 'text-bgPrimary' : 'text-gray-500'}`} /></span></button>
+                <button type='su    bmit' className='sent-btn p-1 '><span className=""><Send fontSize={`${isReply ? 'small' : 'medium'}`} className={`${inputText !== "" ? 'text-bgPrimary' : 'text-gray-500'}`} /></span></button>
             </form>
         </div>
     </>

@@ -35,37 +35,17 @@ export default function ProfilePostsPage() {
         const loadPosts = async () => {
             setIsLoading(true);
             try {
-                // Check if posts exist in localStorage and are not expired
-                const cachedData = localStorage.getItem('profilePosts');
-                const cachedTimestamp = localStorage.getItem('profilePostsTimestamp');
-                const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes in milliseconds
-
-                if ( cachedData && cachedData.length !=0  && cachedTimestamp && (Date.now() - parseInt(cachedTimestamp) < CACHE_DURATION)) {
-                    console.log("Cached data is seted");
-                    const parsedData = JSON.parse(cachedData);
-                    setPosts(parsedData);
-                    setFilteredPosts(parsedData);
-                } else if (posts.length === 0) {
-                    // If no cache or expired, fetch new data
+                if (posts.length === 0) {
                     if (isSavedPosts) {
                         const savedPostsData = await fetchSavedPosts();
                         setPosts(savedPostsData);
                         setFilteredPosts(savedPostsData);
-                        // Store in localStorage with timestamp
-                        localStorage.setItem('profilePosts', JSON.stringify(savedPostsData));
-                        localStorage.setItem('profilePostsTimestamp', Date.now().toString());
                     }
                     else {
                         const userPostsData = await fetchUserPosts(profileId);
                         setPosts(userPostsData);
                         setFilteredPosts(userPostsData);
-                        // Store in localStorage with timestamp
-                        localStorage.setItem('profilePosts', JSON.stringify(userPostsData));
-                        localStorage.setItem('profilePostsTimestamp', Date.now().toString());
                     }
-                }
-                else {
-                    localStorage.setItem('profilePosts', JSON.stringify(posts));
                 }
             } catch (error) {
                 console.error('Error loading posts:', error);

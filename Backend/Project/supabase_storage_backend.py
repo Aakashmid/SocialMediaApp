@@ -25,7 +25,7 @@ supabase = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 class SupabaseStorage(Storage):
     """Custom storage backend for Supabase Storage."""
 
-    def __init__(self, bucket_name="media"):
+    def __init__(self, bucket_name=os.getenv('MEDIA_NAME')):
         self.bucket_name = bucket_name
 
     def _save(self, name, content):
@@ -45,6 +45,7 @@ class SupabaseStorage(Storage):
             if self.exists(name):
                 print(f"File {name} already exists. Skipping upload.")
                 return name
+            
             # Upload file to Supabase
             response = supabase.storage.from_(self.bucket_name).upload(name, file_data, file_options=file_options)
 

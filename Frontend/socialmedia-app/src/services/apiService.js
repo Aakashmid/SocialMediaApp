@@ -115,9 +115,6 @@ export const checkServerStatus = async () => {
         const response = await api.get('/api/check-server-status/');
         return response.data;
     } catch (error) {
-        if (error.response && error.response.status === 500) {
-            window.location.href = '/server-error';
-        }
         throw error;
     }
 }

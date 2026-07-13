@@ -1,7 +1,5 @@
 from django.db import models
-# from user.models import Profile 
-# from comment.models import Comment
-# Create your models here.
+
 
 class Post(models.Model):
     creator=models.ForeignKey('user.Profile',related_name='posts',on_delete=models.CASCADE)  # related name help to query related date 

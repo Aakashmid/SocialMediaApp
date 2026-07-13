@@ -1,9 +1,6 @@
 from .base import *
-from dotenv import load_dotenv
-from supabase import create_client
-import os
-
-load_dotenv()
+import dj_database_url
+from Project.supabase_config import get_public_bucket_url, validate_supabase_config
 
 DEBUG = False
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
@@ -17,24 +14,18 @@ ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '*').replace(' ', '').split(',')
 
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('DB_NAME'),
-        'USER': os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': os.getenv('DB_HOST'),
-        'PORT': os.getenv('DB_PORT', '5432'),
-    }
+    'default': dj_database_url.config(
+        # Replace this value with your local database's connection string.
+        default=os.getenv('DATABASE_URL'),
+        conn_max_age=600,
+    )
 }
 
 
-# Supabase credentials
-SUPABASE_URL = os.getenv('SUPABASE_URL')
-
-# Media settings
-MEDIA_URL = f"{SUPABASE_URL}/storage/buckets/media/"  # Adjust 'media' to your bucket name
+# Validate Supabase when Django starts, so a bad URL fails fast.
+validate_supabase_config()
+MEDIA_URL = get_public_bucket_url(os.getenv('MEDIA_NAME'))
 DEFAULT_FILE_STORAGE = "Project.supabase_storage_backend.SupabaseStorage"
-
 
 # CORS settings
 CORS_ALLOWED_ORIGINS = os.getenv('CORS_ALLOWED_ORIGINS', 'http://localhost:5173').split(',')
