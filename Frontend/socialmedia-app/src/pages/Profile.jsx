@@ -217,7 +217,6 @@ const Profile = () => {
                     onLoad={() => setImgLoaded(true)}
                     onError={(e) => (e.target.src = FALLBACK_PROFILE_IMG)}
                     className="profile-img w-28 h-28 rounded-[50%] absolute left-1/2 top-20 object-cover -translate-x-1/2 border-4 border-white"
-                    alt=""
                   />
                   <div className="w-full h-16"></div>
                 </div>

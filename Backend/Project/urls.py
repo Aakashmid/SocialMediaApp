@@ -16,7 +16,7 @@ urlpatterns = [
     
     # Swagger UI
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
-    path('api/check-server-status/', checkServerStatus),
+    path('api/health/', checkServerStatus),
     # authentication endpoints
     path('api/auth/register/', signupHandler),
     path('api/auth/login/', loginHandler),

@@ -40,9 +40,7 @@ function App() {
 
   const isAuthRoute = location.pathname.startsWith("/auth");
 
-  // if (!isAuthorized && !isAuthRoute) {
-  //   return <Navigate to="/auth/login" />;
-  // }
+  
 
   return (
     <>

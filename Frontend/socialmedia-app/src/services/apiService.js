@@ -112,7 +112,7 @@ export const fetchMutualFriends = async (user_id) => {
 
 export const checkServerStatus = async () => {
     try {
-        const response = await api.get('/api/check-server-status/');
+        const response = await api.get('/api/health/');  // change to health 
         return response.data;
     } catch (error) {
         throw error;

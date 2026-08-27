@@ -168,7 +168,8 @@ export default function SharePost({ setPosts, onShare }) {
           <div className="share-bottomRight flex justify-between w-[95%] mx-auto">
             <label className="flex items-center space-x-4 cursor-pointer bg-gray-100 px-2 rounded hover:bg-gray-200">
               <PermMedia htmlColor="tomato" />
-              <p className="text-[15px]">Photo or video</p>
+              {/* add upload video as media later  */}
+              <p className="text-[15px]">Photo</p>
               <input
                 type="file"
                 hidden

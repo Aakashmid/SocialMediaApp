@@ -13,9 +13,11 @@ const ServerErrorPage = () => {
     try {
       // This route must not depend on ProtectedRoute. It checks the
       // backend itself, so refreshing can recover once the API is back.
-      await api.get("/api/check-server-status/");
+      await api.get("/api/health/");
       navigate("/", { replace: true });
-    } catch {
+    } catch (e) {
+      console.error("Health check failed:", e);
+      // Keep showing this page while the backend is unavailable.
       // Keep showing this page while the backend is unavailable.
     } finally {
       setIsChecking(false);

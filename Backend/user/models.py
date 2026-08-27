@@ -8,7 +8,7 @@ from django.contrib.auth.models import User
 class Profile(models.Model):
     user = models.OneToOneField(User, related_name='profile', on_delete=models.CASCADE, primary_key=True)
     bio = models.CharField(blank=True, max_length=200)
-    profileImg = models.ImageField(upload_to='profile_images/', blank=True, default='defaultProfileimg.png')
+    profileImg = models.ImageField(upload_to='profile_images/', blank=True, default='/profile_images/defaultProfileimg.png')
     date_of_birth = models.DateField(null=True, blank=True)
     gender = models.CharField(max_length=10, choices=[('Male', 'Male'), ('Female', 'Female'), ('Other', 'Other')], blank=True)
     date_joined = models.DateField(auto_now_add=True)
