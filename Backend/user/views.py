@@ -6,7 +6,8 @@ from .serializers import UserSerializer, ProfileSerializer, LoginSerializer
 from post.serializers import PostSerializer
 from .models import Profile, Follower
 from post.models import Post
-
+from django.db import connection
+from django.db.utils import OperationalError
 
 from rest_framework.viewsets import ViewSet
 from rest_framework.decorators import api_view, permission_classes
@@ -17,12 +18,28 @@ from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
 
+# @api_view(['GET'])
+# @permission_classes([AllowAny])
+# def checkServerStatus(request):
+#     return Response(data={"status": "Server is up and running."}, status=status.HTTP_200_OK)
+
 
 # server health check api
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def checkServerStatus(request):
-    return Response(data={"status": "Server is up and running."}, status=status.HTTP_200_OK)
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+        return Response(
+            data={"status": "ok", "database": "connected"},
+            status=status.HTTP_200_OK
+        )
+    except OperationalError:
+        return Response(
+            data={"status": "error", "database": "unreachable"},
+            status=status.HTTP_503_SERVICE_UNAVAILABLE
+        )
 
 
 # custom  not found api 
